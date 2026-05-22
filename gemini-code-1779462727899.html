@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduInnova Lab - Evidencia Práctica de Innovación Pedagógica In Situ</title>
+    <style>
+        :root {
+            --primary-color: #00a86b; /* Verde Esmeralda Institucional */
+            --dark-color: #2c3e50;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-color: #333333;
+            --gray: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* BARRA LATERAL (DISEÑO / CONFIGURACIÓN ESTÁTICA) */
+        aside {
+            width: 320px;
+            background-color: var(--white);
+            border-right: 1px solid #e0e0e0;
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .imagotipo-placeholder {
+            width: 180px;
+            height: 180px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .imagotipo-placeholder span {
+            font-size: 0.8rem;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        aside h1 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        aside p.subtitle {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        nav {
+            width: 100%;
+        }
+
+        nav h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            width: 100%;
+        }
+
+        nav ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            padding-left: 1.5rem;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        main {
+            margin-left: 320px;
+            flex-1: 1;
+            padding: 3rem;
+            max-width: 900px;
+            width: calc(100% - 320px);
+        }
+
+        .section-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            scroll-margin-top: 2rem;
+        }
+
+        h2 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 1.2rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background-color: #ebf7f2;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        /* CONTENEDOR DE IMÁGENES SIMULADAS */
+        .image-placeholder {
+            background-color: #eaeded;
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* CONTENEDOR DE VIDEO DE YOUTUBE */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ETIQUETAS (TAGS) */
+        .tags-container {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #f0f3f4;
+            color: var(--dark-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+            }
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA LATERAL ESTÁTICA -->
+    <aside>
+        <div class="imagotipo-placeholder">
+            <div>💡 ✋ 🌱</div>
+            EduInnova Lab
+            <span>Canva Design (Esmeralda & Blanco)</span>
+        </div>
+        <h1>EduInnova Lab</h1>
+        <p class="subtitle">Maestría en Educación para Innovación Pedagógica<br>Eje 4 — Bogotá, Colombia</p>
+        
+        <nav>
+            <h3>Navegación del Blog</h3>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#entrada1">1. El Escenario</a></li>
+                <li><a href="#entrada2">2. Nuestra Propuesta</a></li>
+                <li><a href="#entrada3">3. Pasos de Innovación</a></li>
+                <li><a href="#entrada4">4. Evidencia In Situ</a></li>
+                <li><a href="#entrada5">5. Puntos Fuertes y Tipología</a></li>
+                <li><a href="#entrada6">6. Analítica del Modelo</a></li>
+                <li><a href="#entrada7">7. Reflexión y Video</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO CENTRAL -->
+    <main>
+
+        <!-- PORTADA / INICIO -->
+        <section id="inicio" class="section-card">
+            <h2>EduInnova Lab</h2>
+            <p style="font-weight: bold; color: var(--primary-color);">Evidencia Práctica de la Innovación Pedagógica In Situ</p>
+            <p><em>Un modelo de innovación educativa basado en metodologías activas, expresión artística y aprendizaje colaborativo — Bogotá, Colombia</em></p>
+            
+            <div class="image-placeholder">
+                📷 [IMAGEN DE PORTADA: foto_grupo_estudiantes_portada.jpg]<br>
+                Fotografía horizontal del aula o de los estudiantes en una actividad grupal.
+            </div>
+
+            <p>Este blog es un testimonio vivo de lo que ocurre cuando la educación se atreve a transformarse desde adentro. Aquí documentamos una propuesta de innovación pedagógica implementada con estudiantes de primaria en una institución educativa de contexto vulnerable en Bogotá, Colombia.</p>
+            <p>La propuesta — el Dothink Lab — integra Design Thinking, Aprendizaje Basado en Proyectos y expresión artística como ejes de un aprendizaje activo, significativo e inclusivo. No partimos de recetas pedagógicas importadas: partimos de escuchar a los niños, de leer su territorio y de confiar en que cada estudiante, sin importar su contexto, tiene algo valioso que aportar, crear y transformar.</p>
+            <p>Este blog recoge el proceso, las evidencias y las reflexiones que emergieron de esa apuesta. Es una evidencia académica, pero también un relato humano de lo que significa innovar en condiciones reales.</p>
+            <p><strong>Bienvenidos a EduInnova Lab.</strong></p>
+        </section>
+
+        <!-- ENTRADA 1 -->
+        <section id="entrada1" class="section-card">
+            <h2>El Escenario: ¿Cuál era el reto?</h2>
+            <p>Cuando llegamos a esta institución educativa en Bogotá, nos encontramos con un escenario que muchos docentes reconocen de inmediato: estudiantes con enorme potencial creativo, pero con escasas oportunidades para desarrollarlo.</p>
+            <p>El modelo de enseñanza predominante era transmisivo. El docente hablaba; los estudiantes escuchaban. El error se penalizaba; la pregunta se desestimaba. La evaluación medía memorización, no comprensión. En ese entorno, aprender resultaba difícil — pero sobre todo, aprender resultaba aburrido.</p>
+            <p>El contexto socioeconómico sumaba capas adicionales: familias con múltiples carencias, entornos con inseguridad, y estudiantes que llegaban al aula cargando emociones difíciles de gestionar. Muchos habían incorporado una creencia limitante muy poderosa: "yo no sirvo para estudiar".</p>
+            <p>Desde la perspectiva de la Economía de la Innovación, comprendemos que la adopción de nuevas prácticas pedagógicas no es automática. Requiere un proceso de difusión progresiva que involucre a todos los actores: estudiantes, familias y docentes deben ir construyendo juntos una nueva cultura escolar. Ese proceso de cambio cultural fue, en sí mismo, parte del reto.</p>
+            
+            <h3>Identificamos tres brechas concretas:</h3>
+            <ol>
+                <li><strong>Baja participación activa:</strong> los estudiantes no se sentían convocados a aprender; eran receptores, no protagonistas.</li>
+                <li><strong>Invisibilidad de la expresión artística:</strong> el arte era visto como actividad recreativa, no como herramienta epistémica válida para construir conocimiento.</li>
+                <li><strong>Desconexión curricular:</strong> los contenidos escolares no dialogaban con las experiencias de vida de los niños. El currículo parecía diseñado para otro contexto, otra ciudad, otro mundo.</li>
+            </ol>
+            <p>Estos tres retos no eran deficiencias de los estudiantes. Eran una invitación a reimaginar la escuela.</p>
+            
+            <div class="image-placeholder">
+                📷 [IMAGEN: foto_aula_contexto_inicial.jpg] - Espacio del aula antes de la intervención.
+            </div>
+
+            <div class="tags-container">
+                <span class="tag">innovación pedagógica</span><span class="tag">contexto vulnerable</span><span class="tag">Bogotá</span><span class="tag">Design Thinking</span><span class="tag">metodologías activas</span><span class="tag">educación primaria</span><span class="tag">reto educativo</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 2 -->
+        <section id="entrada2" class="section-card">
+            <h2>Nuestra Propuesta: El Dothink Lab</h2>
+            <p>El Dothink Lab nació de una pregunta sencilla y radical al mismo tiempo: ¿qué pasaría si diseñáramos el aula pensando primero en los estudiantes y no en los contenidos?</p>
+            <p>La respuesta fue este laboratorio de aprendizaje activo, un espacio físico y simbólico donde pensar (think) y hacer (do) se convierten en un solo movimiento pedagógico.</p>
+            
+            <h3>Objetivo Pedagógico:</h3>
+            <p class="highlight-box">Diseñar e implementar un modelo de innovación educativa que articule el Design Thinking, el Aprendizaje Basado en Proyectos (ABP) y la expresión artística, con el propósito de fortalecer las competencias socioemocionales, creativas y ciudadanas de los estudiantes de educación primaria en contexto vulnerable de Bogotá.</p>
+            
+            <h3>Metodologías Implementadas:</h3>
+            <ul>
+                <li><strong>Design Thinking:</strong> Los estudiantes se sitúan como diseñadores. Se siguen 5 fases: empatizar, definir, idear, prototipar y evaluar, adaptadas a primaria.</li>
+                <li><strong>Aprendizaje Basado en Proyectos (ABP):</strong> Los contenidos se abordan mediante retos auténticos del entorno local.</li>
+                <li><strong>Expresión artística como herramienta epistemológica:</strong> Dibujo, murales, música y teatro como lenguajes legítimos de construcción de saber.</li>
+                <li><strong>Aprendizaje colaborativo:</strong> Equipos heterogéneos para potenciar fortalezas individuales.</li>
+            </ul>
+
+            <h3>Espacio de Profundización:</h3>
+            <p>Adoptamos la retroalimentación formativa continua y círculos de reflexión. Tecnológicamente, incorporamos herramientas accesibles como Canva para la presentación visual bajo el principio de inclusión activa.</p>
+
+            <div class="image-placeholder">
+                📷 [IMAGEN: foto_dothink_lab_en_accion.jpg] - Aula configurada como laboratorio en acción.
+            </div>
+
+            <div class="tags-container">
+                <span class="tag">Dothink Lab</span><span class="tag">Design Thinking</span><span class="tag">ABP</span><span class="tag">aprendizaje colaborativo</span><span class="tag">expresión artística</span><span class="tag">innovación pedagógica</span><span class="tag">metodologías activas</span><span class="tag">Bogotá</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 3 -->
+        <section id="entrada3" class="section-card">
+            <h2>Pasos de la Innovación Educativa</h2>
+            <h3>a) Problema que la Innovación intenta resolver:</h3>
+            <p>La desconexión estructural entre la enseñanza tradicional y las formas naturales del niño de aprender (juego, diálogo). El modelo tradicional invisibiliza las capacidades de los estudiantes en entornos vulnerables, generando desmotivación y riesgo de deserción escolar.</p>
+            
+            <h3>b) Solución Propuesta:</h3>
+            <p>Estructura que sitúa al estudiante como protagonista mediante el Design Thinking y reconoce el arte como vía legítima de comunicación. Se fundamenta teóricamente en Paulo Freire (Pedagogía del oprimido) y John Dewey (Aprender haciendo).</p>
+            
+            <h3>c) Cómo funciona — Proceso de Implementación:</h3>
+            <p>Se ejecuta en ciclos estructurados de 4 semanas:</p>
+            <ul>
+                <li><strong>Momento 1 — Preparación (Semana 1):</strong> Escucha activa, identificación de intereses y co-diseño de la pregunta reto con los niños.</li>
+                <li><strong>Momento 2 — Ejecución (Semanas 2 y 3):</strong> Calentamientos de pensamiento divergente y trabajo cooperativo continuo.</li>
+                <li><strong>Momento 3 — Retroalimentación y Socialización (Semana 4):</strong> Círculos de reflexión y presentación de productos finales ante la comunidad escolar.</li>
+            </ul>
+
+            <div class="image-placeholder">
+                📊 [DIAGRAMA: diagrama_ciclo_dothink_lab.png] - Esquema visual circular diseñado en Canva.
+            </div>
+
+            <h3>d) Indicadores de Impacto y Resultados obtenidos:</h3>
+            <ul>
+                <li><strong>Participación Activa:</strong> Incrementó del 40% al 87% en solo 8 semanas.</li>
+                <li><strong>Asistencia:</strong> Subió 12 puntos porcentuales en los días de taller del laboratorio.</li>
+                <li><strong>Retención Escolar:</strong> Se logró un 100% de permanencia en el grupo intervenido.</li>
+            </ul>
+
+            <div class="tags-container">
+                <span class="tag">pasos de innovación</span><span class="tag">Design Thinking</span><span class="tag">indicadores de impacto</span><span class="tag">educación inclusiva</span><span class="tag">resultados pedagógicos</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 4 -->
+        <section id="entrada4" class="section-card">
+            <h2>Evidencia In Situ: Lo que sucede en el Aula</h2>
+            <p>A continuación se describen tres actividades reales implementadas que demuestran la transformación dentro del aula:</p>
+            
+            <div style="background: #fdfefe; padding: 15px; border: 1px solid #e2e8f0; margin-bottom: 15px; border-radius: 6px;">
+                <h4>Actividad 1 — "Mi barrio tiene voz"</h4>
+                <p><strong>Objetivo:</strong> Identificar problemáticas del entorno y plasmarlas en un mural colectivo de 4 metros. Los alumnos aplicaron fases de empatía y definición del Design Thinking, inaugurando la obra directamente ante las familias.</p>
+            </div>
+
+            <div style="background: #fdfefe; padding: 15px; border: 1px solid #e2e8f0; margin-bottom: 15px; border-radius: 6px;">
+                <h4>Actividad 2 — "Inventores de soluciones"</h4>
+                <p><strong>Objetivo:</strong> Elaboración de prototipos con material reciclado para resolver problemas de la escuela (organización de libros, objetos). Esta actividad reconfiguró las jerarquías internas del aula, evidenciando talentos ocultos.</p>
+            </div>
+
+            <div style="background: #fdfefe; padding: 15px; border: 1px solid #e2e8f0; margin-bottom: 15px; border-radius: 6px;">
+                <h4>Actividad 3 — "La canción de lo que sé"</h4>
+                <p><strong>Objetivo:</strong> Transformar contenidos curriculares complejos de ciencias naturales (ciclos, ecosistemas) en canciones rítmicas con instrumentos reciclados, acelerando la retención conceptual y la memoria activa.</p>
+            </div>
+
+            <div class="tags-container">
+                <span class="tag">evidencia in situ</span><span class="tag">actividades pedagógicas</span><span class="tag">mural colaborativo</span><span class="tag">expresión artística</span><span class="tag">música en el aula</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 5 -->
+        <section id="entrada5" class="section-card">
+            <h2>Puntos Fuertes, Modelo de Ingresos y Tipología</h2>
+            <h3>Puntos Fuertes de la Innovación:</h3>
+            <p>Opera a nivel local (aula), institucional (difusión docente) y de red (comunidad). No requiere de infraestructuras costosas, sino de intencionalidad pedagógica clara, basándose en factores de transformación informativa, social, psicológica y educativa.</p>
+            
+            <h3>Modelo de Ingresos y Sostenibilidad Financiera:</h3>
+            <ol>
+                <li><strong>Modelo Institucional:</strong> Gratuito para estudiantes, usando materiales reciclados.</li>
+                <li><strong>Modelo de Formación Docente:</strong> Venta de talleres y diplomados de transferencia metodológica a otras instituciones.</li>
+                <li><strong>Alianzas Estratégicas:</strong> Financiamiento con ONGs y agencias internacionales (UNICEF, UNESCO).</li>
+            </ol>
+
+            <h3>Tipología de la Innovación:</h3>
+            <p>Es una innovación de tipo <strong>Metodológica, Organizacional y Social</strong>. Actúa como innovación Incremental en técnicas y Disruptiva en el cambio cultural de la práctica docente estándar.</p>
+
+            <div class="tags-container">
+                <span class="tag">puntos fuertes</span><span class="tag">modelo de ingresos</span><span class="tag">tipología innovación</span><span class="tag">innovación social</span><span class="tag">alianzas</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 6 -->
+        <section id="entrada6" class="section-card">
+            <h2>Analítica de la Innovación: Tipo, Escalabilidad y Sostenibilidad</h2>
+            <p>El Dothink Lab se consolida como una innovación sistémica mediante tres dimensiones entrelazadas:</p>
+            <ul>
+                <li><strong>Dimensión Metodológica:</strong> El Design Thinking y ABP como marcos ordenadores del currículo.</li>
+                <li><strong>Dimensión Tecnológica:</strong> Herramientas accesibles (Canva) como amplificadores de las creaciones del estudiante.</li>
+                <li><strong>Dimensión Organizacional:</strong> Mutación del docente a rol de facilitador.</li>
+            </ul>
+
+            <h3>Escalabilidad y Sostenibilidad:</h3>
+            <p>Posee un alto potencial de escalabilidad en entornos rurales y urbanos gracias a su estructura modular codificada. Su sostenibilidad está garantizada debido al uso de materiales de bajo costo y la capacidad instalada en los docentes que adoptan el enfoque de manera definitiva.</p>
+
+            <div class="tags-container">
+                <span class="tag">analítica de innovación</span><span class="tag">escalabilidad</span><span class="tag">sostenibilidad</span><span class="tag">replicabilidad</span><span class="tag">formación docente</span>
+            </div>
+        </section>
+
+        <!-- ENTRADA 7 -->
+        <section id="entrada7" class="section-card">
+            <h2>Reflexión Final: Lo que Aprendimos del Camino</h2>
+            <p>La transformación educativa real es siempre un acto colectivo. No sucede cuando una docente tiene una buena idea; sucede cuando esa idea entra en diálogo directo con los estudiantes, sus familias, el territorio y los colegas de la institución.</p>
+            
+            <p class="highlight-box">"Innovar en educación no es añadir tecnología a lo de siempre. Es preguntarse, con honestidad y valentía, si lo de siempre todavía tiene sentido."</p>
+
+            <h3>Video del Proyecto: Dothink Lab en Acción</h3>
+            <!-- CONTENEDOR DEL VIDEO DE YOUTUBE -->
+            <div class="video-container">
+                <!-- Reemplazar el ID 'dQw4w9WgXcQ' por el ID de tu video real de YouTube o Loom cuando lo subas -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+            </div>
+            
+            <p>Invitamos a toda la comunidad educativa a participar en los comentarios dejando sus experiencias e ideas de transformación pedagógica.</p>
+
+            <div class="tags-container">
+                <span class="tag">reflexión final</span><span class="tag">Dothink Lab</span><span class="tag">educación transformadora</span><span class="tag">video educativo</span><span class="tag">red de docentes</span>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
